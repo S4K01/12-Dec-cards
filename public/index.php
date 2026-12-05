@@ -109,7 +109,7 @@ if ($action !== '') {
         $phase  = (string) ($body['phase'] ?? 'pre_ceremony');
         $lang   = (string) ($body['lang'] ?? 'ar');
         $custom = is_array($body['custom'] ?? null) ? $body['custom'] : [];
-        $res    = $renderer->render($slug, $phase, $lang, $custom);
+        $res    = $renderer->render($slug, $phase, $lang, $custom, true);
         $jsonOut(['ok' => true] + $res);
     }
 
@@ -281,7 +281,7 @@ $e = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBST
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=20261204">
+<link rel="stylesheet" href="assets/app.css?v=20261205">
 </head>
 <body>
 <script id="studioBootstrap" type="application/json"><?= json_encode([
@@ -380,12 +380,12 @@ $e = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBST
     </div>
   </section>
 
-  <!-- STEP 2: EDIT STATIC CARD MESSAGE & LIVE PREVIEW -->
+  <!-- STEP 2: EDIT EVERY ELEMENT ON THE CARD & LIVE PREVIEW -->
   <section class="card-panel">
     <div class="section-head">
       <div>
         <span class="step-badge">2</span>
-        <h2 data-i18n="step2_title">تعديل الرسالة الثابتة والمعاينة الحية</h2>
+        <h2 data-i18n="step2_title">تعديل جميع عناصر البطاقة والمعاينة الحية</h2>
       </div>
       <div class="btn-row">
         <button type="button" class="pill-btn is-active js-device" data-width="640px" data-i18n="dev_desktop">كمبيوتر (640px)</button>
@@ -397,51 +397,192 @@ $e = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBST
 
     <div class="studio-split">
       <div class="editor-col">
-        <div class="field">
-          <label for="fSubject" data-i18n="lbl_subject">عنوان الإيميل الثابت (يصل لجميع الطلاب بنفس العنوان)</label>
-          <input type="text" id="fSubject">
+        <div class="editor-tabs" role="tablist" aria-label="Card Editor Sections">
+          <button type="button" class="ed-tab is-active js-ed-tab" data-tab="content" data-i18n="tab_content">النصوص والإهداء</button>
+          <button type="button" class="ed-tab js-ed-tab" data-tab="identity" data-i18n="tab_identity">الرأس والهوية</button>
+          <button type="button" class="ed-tab js-ed-tab" data-tab="details" data-i18n="tab_details">الموعد والزر</button>
+          <button type="button" class="ed-tab js-ed-tab" data-tab="design" data-i18n="tab_design">الألوان والعناصر</button>
         </div>
-        <div class="field-2">
+
+        <p class="editor-tip" data-i18n="editor_click_tip">تلميح: اضغط على أي نص داخل معاينة البطاقة للانتقال مباشرة إلى خانته وتعديله. يمكنك مسح أي خانة لإخفائها.</p>
+
+        <!-- TAB 1: CONTENT & DEDICATION -->
+        <div class="ed-pane" data-pane="content">
           <div class="field">
-            <label for="fHeadline" data-i18n="lbl_headline">العنوان الرئيسي على البطاقة</label>
-            <input type="text" id="fHeadline">
+            <label for="fSubject" data-i18n="lbl_subject">عنوان الإيميل الثابت (يصل لجميع الطلاب بنفس العنوان)</label>
+            <input type="text" id="fSubject">
+          </div>
+          <div class="field-2">
+            <div class="field">
+              <label for="fHeadline" data-i18n="lbl_headline">العنوان الرئيسي على البطاقة</label>
+              <input type="text" id="fHeadline">
+            </div>
+            <div class="field">
+              <label for="fSubHeadline" data-i18n="lbl_subhead">العنوان الفرعي</label>
+              <input type="text" id="fSubHeadline">
+            </div>
           </div>
           <div class="field">
-            <label for="fSubHeadline" data-i18n="lbl_subhead">العنوان الفرعي</label>
-            <input type="text" id="fSubHeadline">
+            <label for="fDedicationLabel" data-i18n="lbl_dedication">عبارة الترحيب فوق الاسم (داخل اللوحة)</label>
+            <input type="text" id="fDedicationLabel">
+          </div>
+          <div class="field">
+            <label for="fGreeting" data-i18n="lbl_greeting">التحية العامة على البطاقة (بدل اسم الطالب)</label>
+            <input type="text" id="fGreeting">
+          </div>
+          <div class="field-2">
+            <div class="field">
+              <label for="fDepartment" data-i18n="lbl_department">القسم / التخصص (في اللوحة)</label>
+              <input type="text" id="fDepartment">
+            </div>
+            <div class="field">
+              <label for="fHonorsTier" data-i18n="lbl_honors">وصف المناسبة / المرتبة</label>
+              <input type="text" id="fHonorsTier">
+            </div>
+          </div>
+          <div class="field">
+            <label for="fMessage" data-i18n="lbl_message">نص الدعوة أو رسالة الشكر الثابتة</label>
+            <textarea id="fMessage" rows="4"></textarea>
+          </div>
+          <div class="field">
+            <label for="fHallBoxLabel" data-i18n="lbl_hallbox">عنوان خانة القاعة (لتصميم بطاقة VIP #16)</label>
+            <input type="text" id="fHallBoxLabel">
           </div>
         </div>
-        <div class="field">
-          <label for="fGreeting" data-i18n="lbl_greeting">التحية العامة على البطاقة (بدل اسم الطالب)</label>
-          <input type="text" id="fGreeting">
-        </div>
-        <div class="field">
-          <label for="fMessage" data-i18n="lbl_message">نص الدعوة أو رسالة الشكر الثابتة</label>
-          <textarea id="fMessage" rows="3"></textarea>
+
+        <!-- TAB 2: HEADER & IDENTITY -->
+        <div class="ed-pane" data-pane="identity" hidden>
+          <div class="field-2">
+            <div class="field">
+              <label for="fBrandMark" data-i18n="lbl_brand">شعار / رمز البطاقة (مثل 12/DEC)</label>
+              <input type="text" id="fBrandMark">
+            </div>
+            <div class="field">
+              <label for="fEditionTag" data-i18n="lbl_edition">وسم الإصدار (مثل VIP KEEPSAKE / EDITION)</label>
+              <input type="text" id="fEditionTag">
+            </div>
+          </div>
+          <div class="field-2">
+            <div class="field">
+              <label for="fClassYear" data-i18n="lbl_classyear">سنة التخرج (داخل الميدالية/الرأس)</label>
+              <input type="text" id="fClassYear">
+            </div>
+            <div class="field">
+              <label for="fStudentCode" data-i18n="lbl_code">شارة / كود البطاقة (تصميم #09)</label>
+              <input type="text" id="fStudentCode">
+            </div>
+          </div>
+          <div class="field">
+            <label for="fUniversity" data-i18n="lbl_university">اسم الجامعة / الجهة المنظمة</label>
+            <input type="text" id="fUniversity">
+          </div>
+          <div class="field">
+            <label for="fCollege" data-i18n="lbl_college">اسم الكلية / المؤسسة</label>
+            <input type="text" id="fCollege">
+          </div>
+          <div class="field">
+            <label for="fBatchLabel" data-i18n="lbl_batch">اسم الدفعة / الوسم</label>
+            <input type="text" id="fBatchLabel">
+          </div>
         </div>
 
-        <div class="field-5">
-          <div class="field"><label for="fDay" data-i18n="lbl_day">اليوم</label><input type="text" id="fDay"></div>
-          <div class="field"><label for="fMonth" data-i18n="lbl_month">الشهر</label><input type="text" id="fMonth"></div>
-          <div class="field"><label for="fDayNum" data-i18n="lbl_daynum">الرقم</label><input type="text" id="fDayNum"></div>
-          <div class="field"><label for="fYear" data-i18n="lbl_year">السنة</label><input type="text" id="fYear"></div>
-          <div class="field"><label for="fTime" data-i18n="lbl_time">الوقت</label><input type="text" id="fTime"></div>
+        <!-- TAB 3: DATE, VENUE, BUTTON & FOOTER -->
+        <div class="ed-pane" data-pane="details" hidden>
+          <div class="field-5">
+            <div class="field"><label for="fDay" data-i18n="lbl_day">اليوم</label><input type="text" id="fDay"></div>
+            <div class="field"><label for="fMonth" data-i18n="lbl_month">الشهر</label><input type="text" id="fMonth"></div>
+            <div class="field"><label for="fDayNum" data-i18n="lbl_daynum">الرقم</label><input type="text" id="fDayNum"></div>
+            <div class="field"><label for="fYear" data-i18n="lbl_year">السنة</label><input type="text" id="fYear"></div>
+            <div class="field"><label for="fTime" data-i18n="lbl_time">الوقت</label><input type="text" id="fTime"></div>
+          </div>
+
+          <div class="field-2">
+            <div class="field"><label for="fVenue" data-i18n="lbl_venue">المكان / القاعة</label><input type="text" id="fVenue"></div>
+            <div class="field"><label for="fDoors" data-i18n="lbl_doors">فتح الأبواب</label><input type="text" id="fDoors"></div>
+          </div>
+          <div class="field-2">
+            <div class="field"><label for="fSeatLabel" data-i18n="lbl_seat">ملاحظة الحضور / القاعة</label><input type="text" id="fSeatLabel"></div>
+            <div class="field"><label for="fDressCode" data-i18n="lbl_dress">الزي الرسمي (Dress Code)</label><input type="text" id="fDressCode"></div>
+          </div>
+          <div class="field-2">
+            <div class="field"><label for="fCtaLabel" data-i18n="lbl_cta">نص الزر على البطاقة (امسحه لإخفائه)</label><input type="text" id="fCtaLabel"></div>
+            <div class="field"><label for="fMemories" data-i18n="lbl_link">رابط الزر / ألبوم الذكريات</label><input type="url" id="fMemories" dir="ltr"></div>
+          </div>
+          <div class="field">
+            <label for="fSignature" data-i18n="lbl_sig">التوقيع</label>
+            <input type="text" id="fSignature">
+          </div>
+          <div class="field">
+            <label for="fFooterNote" data-i18n="lbl_footer">ملاحظة التذييل أسفل البطاقة</label>
+            <input type="text" id="fFooterNote">
+          </div>
         </div>
 
-        <div class="field-2">
-          <div class="field"><label for="fVenue" data-i18n="lbl_venue">المكان / القاعة</label><input type="text" id="fVenue"></div>
-          <div class="field"><label for="fDoors" data-i18n="lbl_doors">فتح الأبواب</label><input type="text" id="fDoors"></div>
-        </div>
-        <div class="field-2">
-          <div class="field"><label for="fMemories" data-i18n="lbl_link">رابط التفاصيل / ألبوم الذكريات</label><input type="url" id="fMemories"></div>
-          <div class="field"><label for="fSignature" data-i18n="lbl_sig">التوقيع</label><input type="text" id="fSignature"></div>
-        </div>
+        <!-- TAB 4: COLORS, TYPOGRAPHY & SECTION VISIBILITY -->
+        <div class="ed-pane" data-pane="design" hidden>
+          <div class="ed-subhead" data-i18n="sec_colors">ألوان البطاقة</div>
+          <div class="color-row color-row-6">
+            <div class="field"><label for="fCOuterBg" data-i18n="c_outer">خلفية الإيميل</label><input type="color" id="fCOuterBg" value="#130215"></div>
+            <div class="field"><label for="fCPrimary" data-i18n="c_bg">إطار البطاقة</label><input type="color" id="fCPrimary" value="#210524"></div>
+            <div class="field"><label for="fCSurface" data-i18n="c_card">سطح البطاقة</label><input type="color" id="fCSurface" value="#2E0933"></div>
+            <div class="field"><label for="fCAccent" data-i18n="c_gold">اللون الذهبي</label><input type="color" id="fCAccent" value="#D4AF37"></div>
+            <div class="field"><label for="fCText" data-i18n="c_text">النص الرئيسي</label><input type="color" id="fCText" value="#FAF4E8"></div>
+            <div class="field"><label for="fCCtaText" data-i18n="c_cta_txt">نص الزر</label><input type="color" id="fCCtaText" value="#210524"></div>
+          </div>
 
-        <div class="color-row">
-          <div class="field"><label for="fCPrimary" data-i18n="c_bg">الخلفية</label><input type="color" id="fCPrimary" value="#210524"></div>
-          <div class="field"><label for="fCAccent" data-i18n="c_gold">الذهبي</label><input type="color" id="fCAccent" value="#D4AF37"></div>
-          <div class="field"><label for="fCSurface" data-i18n="c_card">البطاقة</label><input type="color" id="fCSurface" value="#2E0933"></div>
-          <div class="field"><label for="fCText" data-i18n="c_text">النص</label><input type="color" id="fCText" value="#FAF4E8"></div>
+          <div class="ed-subhead" data-i18n="sec_typo">الخط والتنسيق</div>
+          <div class="field-3">
+            <div class="field">
+              <label for="fFontFamily" data-i18n="lbl_font">نوع الخط</label>
+              <select id="fFontFamily">
+                <option value="default" data-i18n="opt_default">خط التصميم الافتراضي</option>
+                <option value="amiri">Amiri (كلاسيك فاخر)</option>
+                <option value="cairo">Cairo (عصري واضح)</option>
+                <option value="tajawal">Tajawal (أنيق ناعم)</option>
+                <option value="playfair">Playfair Display (Serif)</option>
+                <option value="cinzel">Cinzel (Royal Serif)</option>
+                <option value="jakarta">Plus Jakarta Sans</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fCardAlign" data-i18n="lbl_align">المحاذاة</label>
+              <select id="fCardAlign">
+                <option value="default" data-i18n="opt_default">افتراضي التصميم</option>
+                <option value="center" data-i18n="opt_center">توسيط (Center)</option>
+                <option value="start" data-i18n="opt_start">بداية السطر (Start)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fCardRadius" data-i18n="lbl_radius">تدوير الحواف</label>
+              <select id="fCardRadius">
+                <option value="default" data-i18n="opt_default">افتراضي التصميم</option>
+                <option value="0" data-i18n="opt_sharp">حادة (0px)</option>
+                <option value="8" data-i18n="opt_classic">كلاسيك (8px)</option>
+                <option value="18" data-i18n="opt_soft">ناعمة (18px)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-2">
+            <div class="field">
+              <label for="fTitleSize"><span data-i18n="lbl_title_sz">حجم العنوان الرئيسي</span>: <strong id="titleSizeVal">Auto</strong></label>
+              <input type="range" id="fTitleSize" min="0" max="44" step="1" value="0">
+            </div>
+            <div class="field">
+              <label for="fBodySize"><span data-i18n="lbl_body_sz">حجم نص الرسالة</span>: <strong id="bodySizeVal">Auto</strong></label>
+              <input type="range" id="fBodySize" min="0" max="24" step="1" value="0">
+            </div>
+          </div>
+
+          <div class="ed-subhead" data-i18n="sec_sections">إظهار / إخفاء أقسام البطاقة</div>
+          <div class="toggle-grid">
+            <label class="toggle-chip"><input type="checkbox" id="tShowHeader" checked><span data-i18n="tog_header">الرأس والجامعة</span></label>
+            <label class="toggle-chip"><input type="checkbox" id="tShowPlaque" checked><span data-i18n="tog_plaque">لوحة الإهداء والترحيب</span></label>
+            <label class="toggle-chip"><input type="checkbox" id="tShowDate" checked><span data-i18n="tog_date">بلوك التاريخ والوقت</span></label>
+            <label class="toggle-chip"><input type="checkbox" id="tShowVenue" checked><span data-i18n="tog_venue">المكان وفتح الأبواب</span></label>
+            <label class="toggle-chip"><input type="checkbox" id="tShowCta" checked><span data-i18n="tog_cta">زر التفاصيل / الرابط</span></label>
+            <label class="toggle-chip"><input type="checkbox" id="tShowFooter" checked><span data-i18n="tog_footer">التوقيع والتذييل</span></label>
+          </div>
         </div>
       </div>
 
@@ -618,6 +759,6 @@ $e = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBST
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
-<script src="assets/app.js?v=20261204" defer></script>
+<script src="assets/app.js?v=20261205" defer></script>
 </body>
 </html>

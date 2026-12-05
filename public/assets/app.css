@@ -451,6 +451,66 @@ input:focus, select:focus, textarea:focus {
   gap: 0.72rem;
 }
 
+.editor-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+}
+
+.ed-tab {
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  padding: 0.48rem 0.35rem;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ed-tab.is-active {
+  background: linear-gradient(135deg, #EBD182, #C99D28);
+  color: #14090E;
+}
+
+.editor-tip {
+  margin: 0;
+  padding: 0.5rem 0.72rem;
+  border-radius: 8px;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px dashed var(--border-gold);
+  color: var(--text-dim);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.ed-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.ed-pane[hidden] {
+  display: none;
+}
+
+.ed-subhead {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--gold-soft);
+  padding-block-start: 0.2rem;
+  border-block-end: 1px solid var(--border);
+  padding-block-end: 0.28rem;
+}
+
 .field label {
   display: block;
   font-size: 0.77rem;
@@ -459,10 +519,22 @@ input:focus, select:focus, textarea:focus {
   margin-block-end: 0.22rem;
 }
 
+.field input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
 .field-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
+}
+
+.field-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
 }
 
 .field-5 {
@@ -477,6 +549,10 @@ input:focus, select:focus, textarea:focus {
   gap: 0.55rem;
 }
 
+.color-row-6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .color-row input[type="color"] {
   width: 100%;
   height: 36px;
@@ -485,6 +561,40 @@ input:focus, select:focus, textarea:focus {
   border: 1px solid var(--border);
   background: var(--input);
   cursor: pointer;
+}
+
+.toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.toggle-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.65rem;
+  border-radius: 8px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-chip input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--gold);
+  margin: 0;
+  cursor: pointer;
+}
+
+.is-flash-focus {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.38);
 }
 
 .preview-col {

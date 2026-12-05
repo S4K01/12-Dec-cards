@@ -1,5 +1,5 @@
 <?php
-/** @var string $lang @var string $dir @var string $align_start @var string $align_end @var array $palette @var array $tokens @var string $tracking_pixel @var callable $esc */
+/** @var string $lang @var string $dir @var string $align_start @var string $align_end @var array $palette @var array $tokens @var string $tracking_pixel @var array $show @var array $style @var callable $esc @var callable $edit @var callable $join @var callable $joinFields */
 $serifEn = "'Cinzel','Playfair Display',Georgia,serif";
 $fontBody = $lang === 'ar' ? "'Cairo','Amiri',Tahoma,sans-serif" : $serifEn;
 ?>
@@ -17,11 +17,12 @@ $fontBody = $lang === 'ar' ? "'Cairo','Amiri',Tahoma,sans-serif" : $serifEn;
 }
 </style>
 </head>
-<body style="margin:0;padding:0;background-color:#041C20;font-family:<?= $fontBody ?>;color:<?= $esc($palette['text']) ?>;">
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#041C20;">
+<body style="margin:0;padding:0;background-color:<?= $esc($palette['outer_bg']) ?>;font-family:<?= $fontBody ?>;color:<?= $esc($palette['text']) ?>;">
+
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:<?= $esc($palette['outer_bg']) ?>;">
   <tr>
     <td align="center" style="padding:36px 14px;">
-      <table role="presentation" width="600" class="deco-card" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background-color:<?= $esc($palette['primary']) ?>;border:3px double <?= $esc($palette['accent']) ?>;outline:1px solid <?= $esc($palette['accent']) ?>;outline-offset:-8px;">
+      <table role="presentation" width="600" data-card-shell="1" class="deco-card" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background-color:<?= $esc($palette['primary']) ?>;border:3px double <?= $esc($palette['accent']) ?>;outline:1px solid <?= $esc($palette['accent']) ?>;outline-offset:-8px;">
         <!-- Stepped Geometric Art-Deco Gold Corner Fans -->
         <tr>
           <td style="padding:10px 12px 0 12px;">
@@ -49,8 +50,10 @@ $fontBody = $lang === 'ar' ? "'Cairo','Amiri',Tahoma,sans-serif" : $serifEn;
         </tr>
 
         <tr>
-          <td class="deco-pad" style="padding:0 36px 32px 36px;text-align:center;">
-            <!-- Symmetrical Gold Sunburst Top Divider -->
+          <td class="deco-pad" data-align-slot="1" style="padding:0 36px 32px 36px;text-align:center;">
+
+            <?php if ($show['header']): ?>
+<!-- Symmetrical Gold Sunburst Top Divider -->
             <svg width="160" height="28" viewBox="0 0 160 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin:0 auto 8px auto;display:block;">
               <line x1="10" y1="24" x2="150" y2="24" stroke="<?= $esc($palette['accent']) ?>" stroke-width="1.3"/>
               <line x1="80" y1="24" x2="80" y2="4" stroke="<?= $esc($palette['accent']) ?>" stroke-width="1.6"/>
@@ -61,51 +64,60 @@ $fontBody = $lang === 'ar' ? "'Cairo','Amiri',Tahoma,sans-serif" : $serifEn;
             </svg>
 
             <div style="font-size:12px;letter-spacing:3.5px;font-weight:700;color:<?= $esc($palette['accent']) ?>;">
-              <span dir="ltr"><?= $esc($tokens['{{brand_mark}}']) ?></span> &bull; GATSBY EDITION
+              <?= $joinFields(['{{brand_mark}}' => 'brand_mark', '{{edition_tag}}' => 'edition_tag'], ' &bull; ') ?>
             </div>
-            <div style="font-size:12px;color:#BAE6E8;margin-top:4px;margin-bottom:18px;"><?= $esc($tokens['{{university}}']) ?></div>
+            <div style="font-size:12px;color:#BAE6E8;margin-top:4px;margin-bottom:18px;"<?= $edit('university') ?>><?= $esc($tokens['{{university}}']) ?></div>
+<?php endif; ?>
 
-            <div style="font-size:11px;letter-spacing:2px;color:<?= $esc($palette['accent']) ?>;margin-bottom:8px;"><?= $esc($tokens['{{sub_headline}}']) ?></div>
-            <h1 style="margin:0 0 20px 0;font-size:29px;line-height:1.35;color:#FFFFFF;font-weight:800;">
+            <div style="font-size:11px;letter-spacing:2px;color:<?= $esc($palette['accent']) ?>;margin-bottom:8px;"<?= $edit('sub_headline') ?>><?= $esc($tokens['{{sub_headline}}']) ?></div>
+            <h1 style="margin:0 0 20px 0;font-size:29px;line-height:1.35;color:<?= $esc($palette['text']) ?>;font-weight:800;"<?= $edit('headline') ?>>
               <?= $esc($tokens['{{headline}}']) ?>
             </h1>
 
-            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:<?= $esc($palette['surface']) ?>;border:1px solid <?= $esc($palette['accent']) ?>;margin-bottom:22px;">
+            <?php if ($show['plaque']): ?>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:<?= $esc($palette['surface']) ?>;border:1px solid <?= $esc($palette['accent']) ?>;margin-bottom:22px;">
               <tr>
                 <td style="padding:18px 16px;">
-                  <div style="font-size:10px;letter-spacing:2.4px;color:<?= $esc($palette['accent']) ?>;"><?= $lang === 'ar' ? 'دعوة الشرف إلى' : 'HONOURED GRADUATES' ?></div>
-                  <div style="font-size:22px;font-weight:800;color:#FFFFFF;margin-top:5px;"><?= $esc($tokens['{{student_name}}']) ?></div>
-                  <div style="font-size:12px;color:<?= $esc($palette['accent']) ?>;margin-top:5px;"><?= $esc($tokens['{{department}}']) ?> &bull; <?= $esc($tokens['{{honors_tier}}']) ?></div>
+                  <div style="font-size:10px;letter-spacing:2.4px;color:<?= $esc($palette['accent']) ?>;"<?= $edit('dedication_label') ?>><?= $esc($tokens['{{dedication_label}}']) ?></div>
+                  <div style="font-size:22px;font-weight:800;color:<?= $esc($palette['text']) ?>;margin-top:5px;"<?= $edit('greeting') ?>><?= $esc($tokens['{{student_name}}']) ?></div>
+                  <div style="font-size:12px;color:<?= $esc($palette['accent']) ?>;margin-top:5px;"><?= $joinFields(['{{department}}' => 'department', '{{honors_tier}}' => 'honors_tier'], ' &bull; ') ?></div>
                 </td>
               </tr>
             </table>
+<?php endif; ?>
 
-            <p style="margin:0 0 24px 0;font-size:15px;line-height:1.9;color:#E6F7F7;">
+            <p data-card-body="1" data-align-slot="1"<?= $edit('message') ?> style="margin:0 0 24px 0;font-size:15px;line-height:1.9;color:<?= $esc($palette['text']) ?>;">
               <?= $esc($tokens['{{custom_note}}']) ?>
             </p>
 
             <!-- Art-Deco 3-Column Date Lockup -->
-            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:2px solid <?= $esc($palette['accent']) ?>;border-bottom:2px solid <?= $esc($palette['accent']) ?>;margin-bottom:22px;">
+            <?php if ($show['date']): ?>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:2px solid <?= $esc($palette['accent']) ?>;border-bottom:2px solid <?= $esc($palette['accent']) ?>;margin-bottom:22px;">
               <tr>
-                <td width="32%" style="padding:12px 6px;font-size:12px;font-weight:700;color:<?= $esc($palette['accent']) ?>;border-<?= $esc($align_end) ?>:1px solid <?= $esc($palette['accent']) ?>;"><?= $esc($tokens['{{ceremony_day}}']) ?></td>
+                <td width="32%" style="padding:12px 6px;font-size:12px;font-weight:700;color:<?= $esc($palette['accent']) ?>;border-<?= $esc($align_end) ?>:1px solid <?= $esc($palette['accent']) ?>;"<?= $edit('date_day') ?>><?= $esc($tokens['{{ceremony_day}}']) ?></td>
                 <td width="36%" style="padding:10px 6px;border-<?= $esc($align_end) ?>:1px solid <?= $esc($palette['accent']) ?>;">
-                  <div style="font-size:10px;letter-spacing:2px;color:<?= $esc($palette['accent']) ?>;"><?= $esc($tokens['{{ceremony_month}}']) ?></div>
-                  <div style="font-family:<?= $serifEn ?>;font-size:36px;font-weight:800;color:#FFFFFF;line-height:1.05;"><?= $esc($tokens['{{ceremony_day_num}}']) ?></div>
-                  <div style="font-size:11px;color:<?= $esc($palette['accent']) ?>;"><?= $esc($tokens['{{ceremony_year}}']) ?></div>
+                  <div style="font-size:10px;letter-spacing:2px;color:<?= $esc($palette['accent']) ?>;"<?= $edit('date_month') ?>><?= $esc($tokens['{{ceremony_month}}']) ?></div>
+                  <div style="font-family:<?= $serifEn ?>;font-size:36px;font-weight:800;color:<?= $esc($palette['text']) ?>;line-height:1.05;"<?= $edit('date_day_num') ?>><?= $esc($tokens['{{ceremony_day_num}}']) ?></div>
+                  <div style="font-size:11px;color:<?= $esc($palette['accent']) ?>;"<?= $edit('date_year') ?>><?= $esc($tokens['{{ceremony_year}}']) ?></div>
                 </td>
-                <td width="32%" style="padding:12px 6px;font-size:12px;font-weight:700;color:<?= $esc($palette['accent']) ?>;"><?= $esc($tokens['{{ceremony_time}}']) ?></td>
+                <td width="32%" style="padding:12px 6px;font-size:12px;font-weight:700;color:<?= $esc($palette['accent']) ?>;"<?= $edit('date_time') ?>><?= $esc($tokens['{{ceremony_time}}']) ?></td>
               </tr>
             </table>
+<?php endif; ?>
 
-            <div style="font-size:14px;font-weight:700;color:#FFFFFF;"><?= $esc($tokens['{{venue}}']) ?></div>
-            <div style="font-size:12px;color:<?= $esc($palette['accent']) ?>;margin-top:4px;margin-bottom:22px;"><?= $esc($tokens['{{doors_open}}']) ?> &bull; <?= $esc($tokens['{{seat_label}}']) ?></div>
+            <?php if ($show['venue']): ?>
+<div style="font-size:14px;font-weight:700;color:<?= $esc($palette['text']) ?>;"<?= $edit('venue') ?>><?= $esc($tokens['{{venue}}']) ?></div>
+            <div style="font-size:12px;color:<?= $esc($palette['accent']) ?>;margin-top:4px;margin-bottom:22px;"><?= $joinFields(['{{doors_open}}' => 'doors_open', '{{seat_label}}' => 'seat_label'], ' &bull; ') ?></div>
+<?php endif; ?>
 
-            <a href="<?= $esc($tokens['{{memories_link}}']) ?>" style="display:inline-block;padding:13px 30px;background-color:<?= $esc($palette['accent']) ?>;color:#062B31;font-size:13px;font-weight:800;text-decoration:none;">
+            <?php if ($show['cta'] && $tokens['{{cta_label}}'] !== ''): ?><a<?= $edit('cta_label') ?> href="<?= $esc($tokens['{{memories_link}}']) ?>" style="display:inline-block;padding:13px 30px;background-color:<?= $esc($palette['accent']) ?>;color:<?= $esc($palette['cta_text']) ?>;font-size:13px;font-weight:800;text-decoration:none;">
               <?= $esc($tokens['{{cta_label}}']) ?>
-            </a>
+            </a><?php endif; ?>
 
-            <div style="margin-top:22px;font-size:12px;color:<?= $esc($palette['accent']) ?>;"><?= $esc($tokens['{{signature}}']) ?></div>
-            <div style="margin-top:5px;font-size:11px;color:#A5E1E5;"><?= $esc($tokens['{{footer_note}}']) ?></div>
+            <?php if ($show['footer']): ?>
+<div style="margin-top:22px;font-size:12px;color:<?= $esc($palette['accent']) ?>;"<?= $edit('signature') ?>><?= $esc($tokens['{{signature}}']) ?></div>
+            <div style="margin-top:5px;font-size:11px;color:#A5E1E5;"<?= $edit('footer_note') ?>><?= $esc($tokens['{{footer_note}}']) ?></div>
+<?php endif; ?>
             <?= $tracking_pixel ?>
           </td>
         </tr>

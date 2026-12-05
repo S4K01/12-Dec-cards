@@ -22,16 +22,32 @@
       f_dark: 'داكن فاخر',
       f_ivory: 'عاجي كلاسيك',
       f_botanical: 'زخارف وشرائط',
-      step2_title: 'تعديل الرسالة الثابتة والمعاينة الحية',
+      step2_title: 'تعديل جميع عناصر البطاقة والمعاينة الحية',
       dev_desktop: 'كمبيوتر (640px)',
       dev_mobile: 'موبايل (375px)',
       btn_png: 'تحميل البطاقة كصورة PNG',
       btn_reset: 'إعادة للافتراضي',
+      tab_content: 'النصوص والإهداء',
+      tab_identity: 'الرأس والهوية',
+      tab_details: 'الموعد والزر',
+      tab_design: 'الألوان والعناصر',
+      editor_click_tip: 'تلميح: اضغط على أي نص داخل معاينة البطاقة للانتقال مباشرة إلى خانته وتعديله. يمكنك مسح أي خانة لإخفائها.',
       lbl_subject: 'عنوان الإيميل الثابت (يصل لجميع الطلاب بنفس العنوان)',
       lbl_headline: 'العنوان الرئيسي على البطاقة',
       lbl_subhead: 'العنوان الفرعي',
+      lbl_dedication: 'عبارة الترحيب فوق الاسم (داخل اللوحة)',
       lbl_greeting: 'التحية العامة على البطاقة (بدل اسم الطالب)',
+      lbl_department: 'القسم / التخصص (في اللوحة)',
+      lbl_honors: 'وصف المناسبة / المرتبة',
       lbl_message: 'نص الدعوة أو رسالة الشكر الثابتة',
+      lbl_hallbox: 'عنوان خانة القاعة (لتصميم بطاقة VIP #16)',
+      lbl_brand: 'شعار / رمز البطاقة (مثل 12/DEC)',
+      lbl_edition: 'وسم الإصدار (مثل VIP KEEPSAKE / EDITION)',
+      lbl_classyear: 'سنة التخرج (داخل الميدالية/الرأس)',
+      lbl_code: 'شارة / كود البطاقة (تصميم #09)',
+      lbl_university: 'اسم الجامعة / الجهة المنظمة',
+      lbl_college: 'اسم الكلية / المؤسسة',
+      lbl_batch: 'اسم الدفعة / الوسم',
       lbl_day: 'اليوم',
       lbl_month: 'الشهر',
       lbl_daynum: 'الرقم',
@@ -39,12 +55,38 @@
       lbl_time: 'الوقت',
       lbl_venue: 'المكان / القاعة',
       lbl_doors: 'فتح الأبواب',
-      lbl_link: 'رابط التفاصيل / ألبوم الذكريات',
+      lbl_seat: 'ملاحظة الحضور / القاعة',
+      lbl_dress: 'الزي الرسمي (Dress Code)',
+      lbl_cta: 'نص الزر على البطاقة (امسحه لإخفائه)',
+      lbl_link: 'رابط الزر / ألبوم الذكريات',
       lbl_sig: 'التوقيع',
-      c_bg: 'الخلفية',
-      c_gold: 'الذهبي',
-      c_card: 'البطاقة',
-      c_text: 'النص',
+      lbl_footer: 'ملاحظة التذييل أسفل البطاقة',
+      sec_colors: 'ألوان البطاقة',
+      c_outer: 'خلفية الإيميل',
+      c_bg: 'إطار البطاقة',
+      c_gold: 'اللون الذهبي',
+      c_card: 'سطح البطاقة',
+      c_text: 'النص الرئيسي',
+      c_cta_txt: 'نص الزر',
+      sec_typo: 'الخط والتنسيق',
+      lbl_font: 'نوع الخط',
+      opt_default: 'افتراضي التصميم',
+      lbl_align: 'المحاذاة',
+      opt_center: 'توسيط (Center)',
+      opt_start: 'بداية السطر (Start)',
+      lbl_radius: 'تدوير الحواف',
+      opt_sharp: 'حادة (0px)',
+      opt_classic: 'كلاسيك (8px)',
+      opt_soft: 'ناعمة (18px)',
+      lbl_title_sz: 'حجم العنوان الرئيسي',
+      lbl_body_sz: 'حجم نص الرسالة',
+      sec_sections: 'إظهار / إخفاء أقسام البطاقة',
+      tog_header: 'الرأس والجامعة',
+      tog_plaque: 'لوحة الإهداء والترحيب',
+      tog_date: 'بلوك التاريخ والوقت',
+      tog_venue: 'المكان وفتح الأبواب',
+      tog_cta: 'زر التفاصيل / الرابط',
+      tog_footer: 'التوقيع والتذييل',
       preview_subj: 'الموضوع:',
       step3_title: 'طريقة الإرسال: بريد إلكتروني (Gmail / Mailpit) أو واتساب',
       ch_email: 'إرسال بالإيميل',
@@ -92,16 +134,32 @@
       f_dark: 'Dark Luxury',
       f_ivory: 'Ivory & Classic',
       f_botanical: 'Botanical & Ribbon',
-      step2_title: 'Edit Static Card Text & Live Preview',
+      step2_title: 'Edit Every Card Element & Live Preview',
       dev_desktop: 'Desktop (640px)',
       dev_mobile: 'Mobile (375px)',
       btn_png: 'Download Card as PNG',
       btn_reset: 'Reset Defaults',
+      tab_content: 'Content & Text',
+      tab_identity: 'Header & Identity',
+      tab_details: 'Date, Venue & CTA',
+      tab_design: 'Colors & Elements',
+      editor_click_tip: 'Tip: Click any text inside the live card preview to jump straight to its input. Clear any field to hide it.',
       lbl_subject: 'Static Email Subject (Exact Subject Sent to Everyone)',
       lbl_headline: 'Card Main Headline',
       lbl_subhead: 'Sub-Headline',
+      lbl_dedication: 'Dedication Eyebrow (Above Greeting)',
       lbl_greeting: 'General Greeting on Card (Instead of Student Name)',
+      lbl_department: 'Department / Major (In Plaque)',
+      lbl_honors: 'Event Subtitle / Honors Line',
       lbl_message: 'Static Invitation / Thank-You Message',
+      lbl_hallbox: 'Hall Box Label (VIP Pass #16)',
+      lbl_brand: 'Brand / Monogram Mark (e.g. 12/DEC)',
+      lbl_edition: 'Edition Tag (e.g. VIP KEEPSAKE / EDITION)',
+      lbl_classyear: 'Class Year (Medallion / Header)',
+      lbl_code: 'Badge / Code Label (Design #09)',
+      lbl_university: 'University / Organization Name',
+      lbl_college: 'College / Faculty Name',
+      lbl_batch: 'Batch / Class Label',
       lbl_day: 'Day',
       lbl_month: 'Month',
       lbl_daynum: 'Day #',
@@ -109,12 +167,38 @@
       lbl_time: 'Time',
       lbl_venue: 'Venue / Hall',
       lbl_doors: 'Doors Open',
-      lbl_link: 'Details / Memories Gallery Link',
+      lbl_seat: 'Seating / Hall Note',
+      lbl_dress: 'Dress Code',
+      lbl_cta: 'Button Label (Clear to Hide Button)',
+      lbl_link: 'Button URL / Memories Gallery Link',
       lbl_sig: 'Signature',
-      c_bg: 'Outer BG',
-      c_gold: 'Gold Accent',
-      c_card: 'Inner Card',
-      c_text: 'Text',
+      lbl_footer: 'Footer Note (Bottom of Card)',
+      sec_colors: 'Card Colors',
+      c_outer: 'Email Backdrop',
+      c_bg: 'Card Frame',
+      c_gold: 'Accent / Gold',
+      c_card: 'Card Surface',
+      c_text: 'Main Text',
+      c_cta_txt: 'Button Text',
+      sec_typo: 'Typography & Layout',
+      lbl_font: 'Font Family',
+      opt_default: 'Design Default',
+      lbl_align: 'Text Alignment',
+      opt_center: 'Centered',
+      opt_start: 'Start Aligned',
+      lbl_radius: 'Corner Radius',
+      opt_sharp: 'Sharp (0px)',
+      opt_classic: 'Classic (8px)',
+      opt_soft: 'Soft (18px)',
+      lbl_title_sz: 'Headline Size',
+      lbl_body_sz: 'Body Text Size',
+      sec_sections: 'Show / Hide Card Sections',
+      tog_header: 'Header & University',
+      tog_plaque: 'Dedication Plaque',
+      tog_date: 'Date & Time Block',
+      tog_venue: 'Venue & Doors Open',
+      tog_cta: 'CTA Button / Link',
+      tog_footer: 'Signature & Footer',
       preview_subj: 'Subject:',
       step3_title: 'Choose Channel: Email (Gmail / Mailpit) or WhatsApp',
       ch_email: 'Send via Email',
@@ -153,6 +237,60 @@
     },
   };
 
+  const FIELD_MAP = {
+    subject:          { id: 'fSubject',         tab: 'content',  type: 'text' },
+    headline:         { id: 'fHeadline',        tab: 'content',  type: 'text' },
+    sub_headline:     { id: 'fSubHeadline',     tab: 'content',  type: 'text' },
+    dedication_label: { id: 'fDedicationLabel', tab: 'content',  type: 'text' },
+    greeting:         { id: 'fGreeting',        tab: 'content',  type: 'text' },
+    department:       { id: 'fDepartment',      tab: 'content',  type: 'text' },
+    honors_tier:      { id: 'fHonorsTier',      tab: 'content',  type: 'text' },
+    message:          { id: 'fMessage',         tab: 'content',  type: 'text' },
+    hall_box_label:   { id: 'fHallBoxLabel',    tab: 'content',  type: 'text' },
+
+    brand_mark:       { id: 'fBrandMark',       tab: 'identity', type: 'text' },
+    edition_tag:      { id: 'fEditionTag',      tab: 'identity', type: 'text' },
+    class_year:       { id: 'fClassYear',       tab: 'identity', type: 'text' },
+    student_code:     { id: 'fStudentCode',     tab: 'identity', type: 'text' },
+    university:       { id: 'fUniversity',      tab: 'identity', type: 'text' },
+    college:          { id: 'fCollege',         tab: 'identity', type: 'text' },
+    batch_label:      { id: 'fBatchLabel',      tab: 'identity', type: 'text' },
+
+    date_day:         { id: 'fDay',             tab: 'details',  type: 'text' },
+    date_month:       { id: 'fMonth',           tab: 'details',  type: 'text' },
+    date_day_num:     { id: 'fDayNum',          tab: 'details',  type: 'text' },
+    date_year:        { id: 'fYear',            tab: 'details',  type: 'text' },
+    date_time:        { id: 'fTime',            tab: 'details',  type: 'text' },
+    venue:            { id: 'fVenue',           tab: 'details',  type: 'text' },
+    doors_open:       { id: 'fDoors',           tab: 'details',  type: 'text' },
+    seat_label:       { id: 'fSeatLabel',       tab: 'details',  type: 'text' },
+    dress_code:       { id: 'fDressCode',       tab: 'details',  type: 'text' },
+    cta_label:        { id: 'fCtaLabel',        tab: 'details',  type: 'text' },
+    memories_link:    { id: 'fMemories',        tab: 'details',  type: 'text' },
+    signature:        { id: 'fSignature',       tab: 'details',  type: 'text' },
+    footer_note:      { id: 'fFooterNote',      tab: 'details',  type: 'text' },
+
+    outer_bg_color:   { id: 'fCOuterBg',        tab: 'design',   type: 'color',  palKey: 'outer_bg' },
+    primary_color:    { id: 'fCPrimary',        tab: 'design',   type: 'color',  palKey: 'primary' },
+    surface_color:    { id: 'fCSurface',        tab: 'design',   type: 'color',  palKey: 'surface' },
+    accent_color:     { id: 'fCAccent',         tab: 'design',   type: 'color',  palKey: 'accent' },
+    text_color:       { id: 'fCText',           tab: 'design',   type: 'color',  palKey: 'text' },
+    cta_text_color:   { id: 'fCCtaText',        tab: 'design',   type: 'color',  palKey: 'cta_text' },
+
+    font_family:      { id: 'fFontFamily',      tab: 'design',   type: 'select', styleKey: 'font_family' },
+    card_align:       { id: 'fCardAlign',       tab: 'design',   type: 'select', styleKey: 'card_align' },
+    card_radius:      { id: 'fCardRadius',      tab: 'design',   type: 'select', styleKey: 'card_radius' },
+    title_size:       { id: 'fTitleSize',       tab: 'design',   type: 'range',  styleKey: 'title_size', minNonZero: 18, valId: 'titleSizeVal' },
+    body_size:        { id: 'fBodySize',        tab: 'design',   type: 'range',  styleKey: 'body_size',  minNonZero: 11, valId: 'bodySizeVal' },
+
+    show_header:      { id: 'tShowHeader',      tab: 'design',   type: 'bool',   showKey: 'header' },
+    show_plaque:      { id: 'tShowPlaque',      tab: 'design',   type: 'bool',   showKey: 'plaque' },
+    show_date:        { id: 'tShowDate',        tab: 'design',   type: 'bool',   showKey: 'date' },
+    show_venue:       { id: 'tShowVenue',       tab: 'design',   type: 'bool',   showKey: 'venue' },
+    show_cta:         { id: 'tShowCta',         tab: 'design',   type: 'bool',   showKey: 'cta' },
+    show_footer:      { id: 'tShowFooter',      tab: 'design',   type: 'bool',   showKey: 'footer' },
+  };
+
   let state = {
     slug: (boot.designs && boot.designs[0] ? boot.designs[0].slug : '01_royal_plum_gold_glitter'),
     phase: 'pre_ceremony',
@@ -162,10 +300,12 @@
     mail: boot.mail || {},
     waMeta: boot.whatsapp_meta || {},
     stopRequested: false,
-    userEditedFields: false,
+    dirtyFields: new Set(),
   };
 
   let previewTimer = null;
+  let previewReqSeq = 0;
+  let lastPreviewScrollTop = 0;
 
   function toast(msg, isErr = false) {
     const el = document.getElementById('toastBanner');
@@ -205,74 +345,167 @@
     renderWaQuickList();
   }
 
-  function collectCustomFields() {
-    if (!state.userEditedFields) return {};
-    return {
-      subject: document.getElementById('fSubject').value,
-      headline: document.getElementById('fHeadline').value,
-      sub_headline: document.getElementById('fSubHeadline').value,
-      greeting: document.getElementById('fGreeting').value,
-      message: document.getElementById('fMessage').value,
-      date_day: document.getElementById('fDay').value,
-      date_month: document.getElementById('fMonth').value,
-      date_day_num: document.getElementById('fDayNum').value,
-      date_year: document.getElementById('fYear').value,
-      date_time: document.getElementById('fTime').value,
-      venue: document.getElementById('fVenue').value,
-      doors_open: document.getElementById('fDoors').value,
-      memories_link: document.getElementById('fMemories').value,
-      signature: document.getElementById('fSignature').value,
-      primary_color: document.getElementById('fCPrimary').value,
-      accent_color: document.getElementById('fCAccent').value,
-      surface_color: document.getElementById('fCSurface').value,
-      text_color: document.getElementById('fCText').value,
-    };
+  function switchEditorTab(tabName) {
+    document.querySelectorAll('.js-ed-tab').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-tab') === tabName);
+    });
+    document.querySelectorAll('.ed-pane').forEach((pane) => {
+      pane.hidden = pane.getAttribute('data-pane') !== tabName;
+    });
   }
 
-  function populateFieldsFromDefaults(d) {
-    if (!d) return;
-    document.getElementById('fSubject').value = d.subject || '';
-    document.getElementById('fHeadline').value = d.headline || '';
-    document.getElementById('fSubHeadline').value = d.sub_headline || '';
-    document.getElementById('fGreeting').value = d.greeting || '';
-    document.getElementById('fMessage').value = d.message || '';
-    document.getElementById('fDay').value = d.date_day || '';
-    document.getElementById('fMonth').value = d.date_month || '';
-    document.getElementById('fDayNum').value = d.date_day_num || '';
-    document.getElementById('fYear').value = d.date_year || '';
-    document.getElementById('fTime').value = d.date_time || '';
-    document.getElementById('fVenue').value = d.venue || '';
-    document.getElementById('fDoors').value = d.doors_open || '';
-    document.getElementById('fMemories').value = d.memories_link || '';
-    document.getElementById('fSignature').value = d.signature || '';
-    if (d.palette) {
-      document.getElementById('fCPrimary').value = d.palette.primary || '#210524';
-      document.getElementById('fCAccent').value = d.palette.accent || '#D4AF37';
-      document.getElementById('fCSurface').value = d.palette.surface || '#2E0933';
-      document.getElementById('fCText').value = d.palette.text || '#FAF4E8';
+  function updateRangeLabel(cfg, rawVal) {
+    if (!cfg || !cfg.valId) return;
+    const out = document.getElementById(cfg.valId);
+    if (!out) return;
+    const n = Number(rawVal) || 0;
+    if (n <= 0) {
+      out.textContent = 'Auto';
+    } else {
+      const clamped = cfg.minNonZero ? Math.max(cfg.minNonZero, n) : n;
+      out.textContent = clamped + 'px';
     }
   }
 
-  async function refreshPreview(resetInputs = false) {
-    if (resetInputs) state.userEditedFields = false;
+  function focusEditorField(fieldKey) {
+    const cfg = FIELD_MAP[fieldKey];
+    if (!cfg) return;
+    switchEditorTab(cfg.tab);
+    const el = document.getElementById(cfg.id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.focus({ preventScroll: true });
+    if (typeof el.select === 'function' && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && (el.type === 'text' || el.type === 'url')))) {
+      el.select();
+    }
+    el.classList.remove('is-flash-focus');
+    void el.offsetWidth;
+    el.classList.add('is-flash-focus');
+    clearTimeout(el._flashT);
+    el._flashT = setTimeout(() => el.classList.remove('is-flash-focus'), 1150);
+  }
+
+  function collectCustomFields() {
+    if (state.dirtyFields.size === 0) return {};
+    const out = {};
+    state.dirtyFields.forEach((key) => {
+      const cfg = FIELD_MAP[key];
+      if (!cfg) return;
+      const el = document.getElementById(cfg.id);
+      if (!el) return;
+      if (cfg.type === 'bool') {
+        out[key] = Boolean(el.checked);
+      } else if (cfg.type === 'range') {
+        const n = Number(el.value) || 0;
+        out[key] = n > 0 && cfg.minNonZero ? Math.max(cfg.minNonZero, n) : n;
+      } else {
+        out[key] = el.value;
+      }
+    });
+    return out;
+  }
+
+  function populateFieldsFromDefaults(d, forceAll = false) {
+    if (!d) return;
+    Object.entries(FIELD_MAP).forEach(([key, cfg]) => {
+      if (!forceAll && state.dirtyFields.has(key)) return;
+      const el = document.getElementById(cfg.id);
+      if (!el) return;
+
+      if (cfg.type === 'color') {
+        const val = d.palette && d.palette[cfg.palKey] ? d.palette[cfg.palKey] : el.value;
+        if (/^#[0-9a-f]{6}$/i.test(val)) el.value = val;
+      } else if (cfg.type === 'bool') {
+        el.checked = d.show && typeof d.show[cfg.showKey] === 'boolean' ? d.show[cfg.showKey] : true;
+      } else if (cfg.type === 'select') {
+        const val = d.style && d.style[cfg.styleKey] !== undefined ? String(d.style[cfg.styleKey]) : 'default';
+        el.value = val;
+      } else if (cfg.type === 'range') {
+        const val = d.style && d.style[cfg.styleKey] !== undefined ? Number(d.style[cfg.styleKey]) : 0;
+        el.value = String(val);
+        updateRangeLabel(cfg, val);
+      } else {
+        el.value = d[key] !== undefined && d[key] !== null ? String(d[key]) : '';
+      }
+    });
+  }
+
+  function wirePreviewClickToEdit(iframe) {
+    try {
+      const doc = iframe.contentDocument;
+      if (!doc || !doc.head || !doc.body) return;
+
+      if (!doc.getElementById('studioEditOverlayStyle')) {
+        const st = doc.createElement('style');
+        st.id = 'studioEditOverlayStyle';
+        st.textContent = [
+          'html:not(.is-exporting) [data-edit-field]{cursor:pointer!important;outline:1.5px dashed transparent;outline-offset:2px;border-radius:3px;transition:outline-color .15s ease,background-color .15s ease;}',
+          'html:not(.is-exporting) [data-edit-field]:hover{outline-color:rgba(212,175,55,.95)!important;background-color:rgba(212,175,55,.15)!important;}',
+        ].join('');
+        doc.head.appendChild(st);
+      }
+
+      doc.addEventListener('click', (ev) => {
+        const target = ev.target && ev.target.closest ? ev.target.closest('[data-edit-field]') : null;
+        if (target) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          const fieldKey = target.getAttribute('data-edit-field');
+          if (fieldKey) focusEditorField(fieldKey);
+          return;
+        }
+        const anchor = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+        if (anchor) ev.preventDefault();
+      });
+
+      if (lastPreviewScrollTop > 0 && iframe.contentWindow) {
+        iframe.contentWindow.scrollTo(0, lastPreviewScrollTop);
+      }
+    } catch {
+      // Ignore cross-frame access issues if any
+    }
+  }
+
+  async function refreshPreview(mode = 'keep') {
+    const isReset = mode === true || mode === 'reset';
+    const isSync = mode === 'sync';
+    if (isReset) {
+      state.dirtyFields.clear();
+      lastPreviewScrollTop = 0;
+    }
+
+    const iframe = document.getElementById('cardPreviewFrame');
+    if (!isReset && !isSync && iframe && iframe.contentWindow) {
+      try {
+        lastPreviewScrollTop = iframe.contentWindow.scrollY || 0;
+      } catch {
+        lastPreviewScrollTop = 0;
+      }
+    }
+
+    const seq = ++previewReqSeq;
     const res = await api('preview', {
       slug: state.slug,
       phase: state.phase,
       lang: state.lang,
       custom: collectCustomFields(),
     });
-    if (!res.ok) return;
-    if (resetInputs) populateFieldsFromDefaults(res.defaults);
+    if (!res.ok || seq !== previewReqSeq) return;
+    if (isReset) {
+      populateFieldsFromDefaults(res.defaults, true);
+    } else if (isSync) {
+      populateFieldsFromDefaults(res.defaults, false);
+    }
     document.getElementById('liveSubjectText').textContent = res.subject || '';
-    document.getElementById('cardPreviewFrame').srcdoc = res.html || '';
+    if (iframe) iframe.srcdoc = res.html || '';
     document.getElementById('waCaptionBox').value = res.whatsapp_text || '';
     renderWaQuickList();
   }
 
-  function schedulePreview() {
-    state.userEditedFields = true;
+  function schedulePreview(fieldKey) {
+    if (fieldKey) state.dirtyFields.add(fieldKey);
     clearTimeout(previewTimer);
-    previewTimer = setTimeout(() => refreshPreview(false), 220);
+    previewTimer = setTimeout(() => refreshPreview('keep'), 180);
   }
 
   async function downloadCardPng() {
@@ -281,9 +514,10 @@
       toast('Preview is still loading, please try again in 1 second', true);
       return;
     }
+    const doc = iframe.contentDocument;
     try {
       toast(state.lang === 'ar' ? 'جاري تجهيز صورة البطاقة عالية الجودة...' : 'Rendering high-res PNG card...');
-      const doc = iframe.contentDocument;
+      doc.documentElement.classList.add('is-exporting');
       const target = doc.querySelector('table table') || doc.body;
       const canvas = await window.html2canvas(target, {
         scale: 2,
@@ -298,6 +532,8 @@
       toast(state.lang === 'ar' ? 'تم تحميل البطاقة كصورة PNG بنجاح!' : 'Card PNG downloaded!');
     } catch (err) {
       toast('PNG export error: ' + err.message, true);
+    } finally {
+      doc.documentElement.classList.remove('is-exporting');
     }
   }
 
@@ -424,7 +660,8 @@
         document.querySelectorAll('#designsGrid .design-tile').forEach((t) => t.classList.remove('is-active'));
         tile.classList.add('is-active');
         state.slug = tile.getAttribute('data-slug') || state.slug;
-        refreshPreview(true);
+        lastPreviewScrollTop = 0;
+        refreshPreview('sync');
       });
     });
 
@@ -456,16 +693,38 @@
       });
     });
 
-    // Live editing inputs
-    [
-      'fSubject', 'fHeadline', 'fSubHeadline', 'fGreeting', 'fMessage',
-      'fDay', 'fMonth', 'fDayNum', 'fYear', 'fTime', 'fVenue', 'fDoors',
-      'fMemories', 'fSignature', 'fCPrimary', 'fCAccent', 'fCSurface', 'fCText',
-    ].forEach((id) => {
-      document.getElementById(id)?.addEventListener('input', schedulePreview);
+    // Step 2 Editor Tabs
+    document.querySelectorAll('.js-ed-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-tab');
+        if (tab) switchEditorTab(tab);
+      });
     });
 
-    document.getElementById('resetCardBtn')?.addEventListener('click', () => refreshPreview(true));
+    // Live Preview Click-to-Edit
+    const previewFrame = document.getElementById('cardPreviewFrame');
+    previewFrame?.addEventListener('load', () => wirePreviewClickToEdit(previewFrame));
+
+    // Live editing inputs for every customizable card element
+    Object.entries(FIELD_MAP).forEach(([key, cfg]) => {
+      const el = document.getElementById(cfg.id);
+      if (!el) return;
+      if (cfg.type === 'bool' || cfg.type === 'select') {
+        el.addEventListener('change', () => schedulePreview(key));
+      } else if (cfg.type === 'range') {
+        el.addEventListener('input', () => {
+          updateRangeLabel(cfg, el.value);
+          schedulePreview(key);
+        });
+      } else {
+        el.addEventListener('input', () => schedulePreview(key));
+      }
+    });
+
+    document.getElementById('resetCardBtn')?.addEventListener('click', () => {
+      refreshPreview('reset');
+      toast(state.lang === 'ar' ? 'تمت إعادة البطاقة إلى الإعدادات الافتراضية' : 'Card reset to design defaults');
+    });
     document.getElementById('downloadPngTopBtn')?.addEventListener('click', downloadCardPng);
     document.getElementById('downloadPngBtn')?.addEventListener('click', downloadCardPng);
 
