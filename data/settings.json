@@ -1,0 +1,21 @@
+{
+    "mail": {
+        "preset": "mailpit",
+        "driver": "smtp",
+        "host": "smtp.gmail.com",
+        "port": 587,
+        "encryption": "tls",
+        "username": "mhmdmhfwzb57@gmail.com",
+        "password": "kteq vbzy fbfv mutj",
+        "from_address": "invitations@example.test",
+        "from_name_ar": "لجنة العلاقات العامة 12\/DEC",
+        "from_name_en": "12\/DEC PR Committee",
+        "delay_ms": 1200
+    },
+    "whatsapp_meta": {
+        "phone_number_id": "",
+        "access_token": "",
+        "template_name": "hello_world",
+        "template_lang": "en_US"
+    }
+}

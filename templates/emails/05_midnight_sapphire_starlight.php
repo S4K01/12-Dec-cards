@@ -1,0 +1,91 @@
+<?php
+/** @var string $lang @var string $dir @var string $align_start @var string $align_end @var array $palette @var array $tokens @var string $tracking_pixel @var callable $esc */
+$serifEn = "'Cinzel','Playfair Display',Georgia,serif";
+$fontBody = $lang === 'ar' ? "'Cairo','Amiri',Tahoma,sans-serif" : "'Plus Jakarta Sans','Segoe UI',Arial,sans-serif";
+?>
+<!DOCTYPE html>
+<html lang="<?= $esc($lang) ?>" dir="<?= $esc($dir) ?>">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><?= $esc($tokens['{{headline}}']) ?></title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@media only screen and (max-width:620px){
+  .sap-wrap{width:100%!important;}
+  .sap-pad{padding:24px 16px!important;}
+}
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:#040B1A;font-family:<?= $fontBody ?>;color:<?= $esc($palette['text']) ?>;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#040B1A;">
+  <tr>
+    <td align="center" style="padding:36px 14px;">
+      <!-- Dual Silver & Gold Double Hairline Frame with Upper Starlight Halo -->
+      <table role="presentation" width="600" class="sap-wrap" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background-color:<?= $esc($palette['primary']) ?>;background-image:radial-gradient(ellipse at 50% 0%,rgba(241,202,108,0.28),transparent 48%),radial-gradient(circle at 20% 8%,rgba(226,232,240,0.45) 0 1px,transparent 2px),radial-gradient(circle at 80% 10%,rgba(241,202,108,0.5) 0 1.2px,transparent 2px),radial-gradient(circle at 50% 5%,rgba(255,255,255,0.6) 0 1.4px,transparent 2px);border:1px solid #CBD5E1;outline:1px solid <?= $esc($palette['accent']) ?>;outline-offset:-8px;border-radius:10px;">
+        <tr>
+          <td class="sap-pad" style="padding:36px 34px;text-align:center;">
+            <div style="font-size:11px;letter-spacing:3.2px;color:#CBD5E1;font-weight:700;">
+              &#10023; &nbsp; <?= $esc($tokens['{{university}}']) ?> &nbsp; &#10023;
+            </div>
+            <div style="font-size:12px;color:<?= $esc($palette['accent']) ?>;margin-top:4px;"><?= $esc($tokens['{{college}}']) ?></div>
+
+            <!-- Diamond-Accented Divider -->
+            <table role="presentation" width="84%" cellspacing="0" cellpadding="0" border="0" style="margin:18px auto;">
+              <tr>
+                <td style="border-bottom:1px solid #94A3B8;height:6px;width:44%;"></td>
+                <td style="width:12%;text-align:center;color:<?= $esc($palette['accent']) ?>;font-size:14px;">&#9670;</td>
+                <td style="border-bottom:1px solid #94A3B8;height:6px;width:44%;"></td>
+              </tr>
+            </table>
+
+            <div style="font-size:12px;color:<?= $esc($palette['accent']) ?>;letter-spacing:1.6px;margin-bottom:8px;"><?= $esc($tokens['{{sub_headline}}']) ?></div>
+            <h1 style="margin:0 0 20px 0;font-family:<?= $lang === 'ar' ? $fontBody : $serifEn ?>;font-size:28px;line-height:1.38;color:#FFFFFF;font-weight:700;">
+              <?= $esc($tokens['{{headline}}']) ?>
+            </h1>
+
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:<?= $esc($palette['surface']) ?>;border:1px solid #94A3B8;border-radius:8px;margin-bottom:22px;">
+              <tr>
+                <td style="padding:18px 20px;">
+                  <div style="font-size:11px;letter-spacing:2px;color:#CBD5E1;"><?= $lang === 'ar' ? 'نجم هذا المساء السماوي' : 'STAR OF THE EVENING' ?></div>
+                  <div style="font-size:21px;font-weight:800;color:<?= $esc($palette['accent']) ?>;margin-top:6px;"><?= $esc($tokens['{{student_name}}']) ?></div>
+                  <div style="font-size:13px;color:#E2E8F0;margin-top:5px;"><?= $esc($tokens['{{department}}']) ?> &bull; <?= $esc($tokens['{{honors_tier}}']) ?></div>
+                </td>
+              </tr>
+            </table>
+
+            <p style="margin:0 0 24px 0;font-size:15px;line-height:1.88;color:#E2E8F0;">
+              <?= $esc($tokens['{{custom_note}}']) ?>
+            </p>
+
+            <!-- 3-Column Date Lockup with Silver/Gold Hairlines -->
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:1px solid #94A3B8;border-bottom:1px solid #94A3B8;margin-bottom:22px;">
+              <tr>
+                <td width="32%" style="padding:13px 6px;font-size:12px;font-weight:700;color:#CBD5E1;border-<?= $esc($align_end) ?>:1px solid <?= $esc($palette['accent']) ?>;"><?= $esc($tokens['{{ceremony_day}}']) ?></td>
+                <td width="36%" style="padding:11px 6px;border-<?= $esc($align_end) ?>:1px solid <?= $esc($palette['accent']) ?>;">
+                  <div style="font-size:11px;color:<?= $esc($palette['accent']) ?>;"><?= $esc($tokens['{{ceremony_month}}']) ?></div>
+                  <div style="font-family:<?= $serifEn ?>;font-size:36px;font-weight:700;color:#FFFFFF;line-height:1.05;"><?= $esc($tokens['{{ceremony_day_num}}']) ?></div>
+                  <div style="font-size:11px;color:#CBD5E1;"><?= $esc($tokens['{{ceremony_year}}']) ?></div>
+                </td>
+                <td width="32%" style="padding:13px 6px;font-size:12px;font-weight:700;color:#CBD5E1;"><?= $esc($tokens['{{ceremony_time}}']) ?></td>
+              </tr>
+            </table>
+
+            <div style="font-size:14px;font-weight:700;color:#FFFFFF;"><?= $esc($tokens['{{venue}}']) ?></div>
+            <div style="font-size:12px;color:<?= $esc($palette['accent']) ?>;margin-top:4px;margin-bottom:22px;"><?= $esc($tokens['{{batch_label}}']) ?> &bull; <?= $esc($tokens['{{seat_label}}']) ?></div>
+
+            <a href="<?= $esc($tokens['{{memories_link}}']) ?>" style="display:inline-block;padding:13px 30px;background-color:<?= $esc($palette['accent']) ?>;color:#08142B;font-size:13px;font-weight:800;text-decoration:none;border-radius:999px;">
+              <?= $esc($tokens['{{cta_label}}']) ?>
+            </a>
+
+            <div style="margin-top:22px;font-size:12px;color:#CBD5E1;"><?= $esc($tokens['{{signature}}']) ?></div>
+            <div style="margin-top:6px;font-size:11px;color:#94A3B8;"><?= $esc($tokens['{{footer_note}}']) ?></div>
+            <?= $tracking_pixel ?>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

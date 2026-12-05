@@ -1,0 +1,28 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dec12_simple_app
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      TZ: Africa/Cairo
+      MAIL_HOST: mailpit
+      MAIL_PORT: "1025"
+      MAIL_ENCRYPTION: none
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - mailpit
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: dec12_simple_mailpit
+    restart: unless-stopped
+    ports:
+      - "8026:8025"
+      - "1026:1025"
+    environment:
+      MP_MAX_MESSAGES: 2000
